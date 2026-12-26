@@ -150,7 +150,7 @@
     }
     function opt(v, l, s) { return '<option value="' + esc(v) + '"' + (s ? " selected" : "") + '>' + esc(l) + '</option>'; }
     function field(id, label, html, full) { return '<div class="f' + (full ? " full" : "") + (errors[id] ? " bad" : "") + '"><label for="bk-' + id + '">' + label + '</label>' + html + (errors[id] ? '<span class="err">' + esc(errors[id]) + '</span>' : '') + '</div>'; }
-    function stars() { return '<span class="stars" aria-hidden="true">?????</span>'; }
+    function stars() { return '<span class="stars" aria-hidden="true">★★★★★</span>'; }
     function hero(p) {
         var avail = state.vozila.filter(function (v) { return v.dostupno; });
         var v = chosenCar(), d = days();
@@ -190,8 +190,17 @@
         return '<small>Trajanje najma' + (v ? " · cijena na upit" : "") + '</small><span class="big num">' + dd(d) + '</span>';
     }
     function types() {
-        return '<section class="sec" id="ponuda"><div class="wrap"><div class="sechead"><div><span class="kicker">Ponuda</span><h2>Što iznajmljujemo</h2></div><p>Od gradskog auta do kombija za devet osoba ili selidbu. Kliknite vrstu za popis vozila.</p></div>' +
-            '<div class="types">' + KATEGORIJE.map(function (k) { return '<button class="type" data-type="' + esc(k) + '"><span class="ic">' + draw(k) + '</span><b>' + esc(k) + '</b><span>' + esc(OPISI[k]) + '</span></button>'; }).join("") + '</div></div></section>';
+        return '<section class="sec" id="ponuda"><div class="wrap"><div class="sechead"><div><span class="kicker">Ponuda</span><h2>Što iznajmljujemo</h2></div><p>Od gradskog auta do kombija za devet osoba ili selidbu. Odaberite kategoriju i pogledajte dostupna vozila.</p></div>' +
+            '<div class="types">' + KATEGORIJE.map(function (k, i) {
+                return '<button class="type type-clean" data-type="' + esc(k) + '" style="position:relative;text-align:left;padding:26px 24px;min-height:150px;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:18px;border:1px solid var(--line);border-radius:18px;background:var(--night-2);color:var(--ink);">' +
+                    '<span style="font-size:12px;letter-spacing:.16em;font-weight:800;color:var(--red);">KATEGORIJA 0' + (i + 1) + '</span>' +
+                    '<span style="display:flex;align-items:flex-end;justify-content:space-between;width:100%;gap:12px;">' +
+                    '<span style="display:flex;flex-direction:column;gap:7px;">' +
+                    '<b style="font-size:19px;line-height:1.2;">' + esc(k) + '</b>' +
+                    '<span style="font-size:14px;color:var(--muted);">' + esc(OPISI[k]) + '</span>' +
+                    '</span>' +
+                    '</span></button>';
+            }).join("") + '</div></div></section>';
     }
     function fleet() {
         var cats = ["Sve"].concat(KATEGORIJE.filter(function (k) { return state.vozila.some(function (v) { return v.kategorija === k; }); }));
@@ -358,9 +367,7 @@
             '</div></div>';
     }
     function ribbon(p) {
-        var s = p.slogani || []; if (!s.length) return "";
-        var one = s.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('<i aria-hidden="true">?</i>') + '<i aria-hidden="true">?</i>';
-        return '<div class="ribbon-w"><div class="ribbon" role="note" aria-label="' + esc(s.join(", ")) + '"><div class="track" aria-hidden="true">' + one + one + one + '</div></div></div>';
+        return "";
     }
     function gallery() {
         var g = state.postavke.galerija || []; if (!g.length) return "";
